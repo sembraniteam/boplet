@@ -2,11 +2,13 @@
 
 An offline ESM avatar generator for Node.js and browser bundlers. It uses the same TypeScript renderer and option validation as Boplet's v1 HTTP API. No runtime dependencies, network calls, DOM, or account required to render. The exported avatars use the existing Boplet artwork.
 
-Install from the downloaded tarball:
+Run `yarn build` in Boplet. From your app, install the generated SDK folder directly (adjust the path to your checkout):
 
 ```sh
-npm install ./boplet-avatars-1.2.4.tgz
+yarn add --offline file:../Boplet/dist/sdk
 ```
+
+For a self-contained app checkout, copy `dist/sdk/` into your app (for example, `vendor/boplet-avatars/`) and install that folder instead. Commit the copy if your app needs reproducible offline installs. The source folder `sdk/` is not the built package.
 
 ```ts
 import { catalog, createAvatar, createLottie, createDotLottie } from 'boplet-avatars';

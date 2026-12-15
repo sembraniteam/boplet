@@ -31,9 +31,7 @@ The API also serves `/lottie`, `/dotlottie` and `/options` under the same prefix
 
 ## Offline SDK
 
-Build the project, then install `dist/client/downloads/boplet-avatars-1.2.4.tgz` in your app. See the [SDK README](sdk/README.md) for usage.
-
-Existing v1 API options and seed selection stay compatible. Pin an SDK release if you need identical artwork; never replace a published SDK tarball in place.
+Run `yarn build`, then add the generated `dist/sdk/` folder to your app as a local dependency. See the [SDK README](sdk/README.md) for the install command and an example.
 
 ## Search and social previews
 
