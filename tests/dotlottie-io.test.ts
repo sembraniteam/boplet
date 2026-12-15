@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {init} from '@lottiefiles/dotlottie-io/web';
-import {lottie} from '../src/avatar/front-ink.ts';
-import {fromSearch} from '../src/avatar/front-state.ts';
+import {lottie} from '../src/avatar/boplet-render.ts';
+import {fromSearch} from '../src/avatar/boplet-state.ts';
 import worker from './built-worker.ts';
 
 function compareAnimation(actual: unknown, expected: unknown, path='$'): void {
@@ -23,13 +23,13 @@ test('production serves the official WASM and dotLottie preserves the generated 
  const assets=await readdir(new URL('../dist/client/assets/',import.meta.url));
  const asset=assets.find(name=>name.startsWith('dotlottie-io')&&name.endsWith('.wasm'));
  assert.ok(asset,'packaged WASM');
- const response= worker.fetch(new Request('https://boplet.test/assets/'+asset));
+ const response=await worker.fetch(new Request('https://boplet.test/assets/'+asset));
  assert.equal(response.status,200);
  assert.equal(response.headers.get('Content-Type'),'application/wasm');
  const expected=await readFile(createRequire(import.meta.url).resolve('@lottiefiles/dotlottie-io/dotlottie-io.wasm'));
  assert.deepEqual(Buffer.from(await response.clone().arrayBuffer()),expected);
  const {DotLottie,DotLottieBuilder}=await init(response);
- const json=lottie(fromSearch(new URLSearchParams('seed=Miles&mode=color&frame=circle&headwear=santa-hat&motion=surprise')),'Boplet');
+ const json=lottie(fromSearch(new URLSearchParams('seed=Miles&mode=color&frame=circle&headwear=santa-hat&motion=surprise')));
  const builder=new DotLottieBuilder();
  try{
   builder.generator('Boplet');

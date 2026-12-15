@@ -7,9 +7,9 @@ import {mountTraitControls} from './studio/studio-controls.ts';
 import {ANIMATION_FRAMES, ANIMATION_FPS, ANIMATION_SECONDS} from './avatar/animation-timing.ts';
 import {captureExport, isExportFormat, replacePortrait} from './studio/studio-workflow.ts';
 import type {PortraitState} from './avatar/portrait-types.ts';
-import {BOPLET_API_PATH, fieldKeys, isMode, supportsHairAccessory} from './avatar/front-state.ts';
+import {BOPLET_API_PATH, fieldKeys, isMode, supportsHairAccessory} from './avatar/boplet-state.ts';
 import {requiredElement} from './dom.ts';
-import {studioFromSearch,randomisedPortrait,shareQuery,presetAt,seeded,clean,svg,motionChoices,presets} from './avatar/front-state.ts';
+import {studioFromSearch,randomisedPortrait,shareQuery,presetAt,seeded,clean,svg,motionChoices,presets} from './avatar/boplet-state.ts';
 
 import {randomEnglishName} from './avatar/english-names.ts';
 const params=new URLSearchParams(location.search);

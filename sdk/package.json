@@ -1,6 +1,6 @@
 {
   "name": "boplet-avatars",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Offline TypeScript avatar generator sharing Boplet's v1 rendering engine.",
   "type": "module",
   "exports": { ".": { "types": "./types/sdk/index.d.ts", "import": "./index.js" } },

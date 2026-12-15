@@ -1,5 +1,5 @@
 import {saveDownload, svgBlob, svgToPng} from './browser-export.ts';
-import {lottie, svg} from '../avatar/front-ink.ts';
+import {lottie, svg} from '../avatar/boplet-render.ts';
 import type {captureExport} from './studio-workflow.ts';
 
 const EXPORT_SIZE = 1024;
@@ -14,11 +14,11 @@ export async function downloadPortrait({portrait, frame, filename, format}: Retu
       blob = svgBlob(svg(portrait, true, EXPORT_SIZE));
       break;
     case 'lottie':
-      blob = new Blob([JSON.stringify(lottie(portrait, 'Boplet'))], {type: 'application/json'});
+      blob = new Blob([JSON.stringify(lottie(portrait))], {type: 'application/json'});
       break;
     case 'dot': {
       const {packageDotLottie} = await import('./official-dotlottie.ts');
-      blob = await packageDotLottie(lottie(portrait, 'Boplet'));
+      blob = await packageDotLottie(lottie(portrait));
       break;
     }
   }

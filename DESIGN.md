@@ -14,13 +14,13 @@ Typography: Bricolage Grotesque for headings, DM Sans for interactions, monospac
 - [GOV.UK text input](https://design-system.service.gov.uk/components/text-input/): use short, visible labels instead of placeholders as labels.
 - [USWDS buttons](https://designsystem.digital.gov/components/button/): distinguish filled and outlined actions and maintain visible focus, active and disabled states.
 - [W3C target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html): consider the effective clickable geometry and spacing as well as the apparent size. The 44px values here are a product choice, not the WCAG AA minimum.
-- [Inkfolk](https://ink-folk.vercel.app/), [Open Peeps](https://www.openpeeps.com/) and [Blush](https://blush.design/): live output, confident ink silhouettes and useful choices; original Orbit Pals illustrations only.
+- [Inkfolk](https://ink-folk.vercel.app/), [Open Peeps](https://www.openpeeps.com/) and [Blush](https://blush.design/): live output, confident ink silhouettes and useful choices; original Boplet illustrations only.
 
 ### Editorial avatar family
 Reference: [Avatartion](https://www.avatartion.com/) live editor captured 14 December 2026.
 Observed: small facial marks, a strong black hair silhouette and generous negative space,
 three-quarter projection, sparse details, and a flat colour behind a white figure.
-Editorial uses original vector paths and the shared Orbit Pals rig. The reference
+Editorial uses original vector paths and the shared Boplet rig. The reference
 is for illustration only; no DrawKit artwork or Avatartion UI is bundled.
 
 Editorial rebuild: the former Editorial treatment is replaced by its own
@@ -30,8 +30,8 @@ head and neck are offset in the same three-quarter turn, eyes are set toward
 the far contour, and the hair and clothing form solid ink masses. The old
 Classic drawing remains available in Studio, without changing the Classic rig.
 
-### Front Ink · Home and Studio
-Approved reference: the supplied two-row Illustrator portrait sheet and the Front Ink V4 proof.
+### Boplet · Home and Studio
+Approved reference: the supplied two-row Illustrator portrait sheet and the approved Boplet proof.
 The default portraits are front-facing. Bold hair and garment shapes surround white
 faces in Ink; Colour retains the same contours with separate skin, hair and outfit colours.
 There are no eyewear temples. Mouth and nose use finer strokes than the silhouette.
@@ -48,7 +48,7 @@ Reference rationale: Open Peeps pairs a bold serif with dense, monochrome charac
 art; Avatartion uses one colour field to frame the avatar; Notion Faces separates its
 canvas from named feature groups; Doodad.dev uses a strong accent to flag a utility.
 We use a three-portrait contact sheet on Home, and put playback and exports beside the
-canvas in Studio. Use only Orbit Pals artwork. The new display face is Fraunces;
+canvas in Studio. Use only Boplet artwork. The new display face is Fraunces;
 small type remains DM Sans. Canvas and chrome stay light while #EEF571 highlights
 the primary action, category and cast band. Use #F9C6CE and #CADBB9 behind companion
 portraits, #D9D1F5 for an active motion and #4641AB for visible keyboard focus.

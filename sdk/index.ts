@@ -1,6 +1,6 @@
-import {lottie} from '../src/avatar/front-ink.ts';
+import {lottie} from '../src/avatar/boplet-render.ts';
 import {dotLottie} from '../src/avatar/dotlottie.ts';
-import {fromSearch, svg} from '../src/avatar/front-state.ts';
+import {fromSearch, svg} from '../src/avatar/boplet-state.ts';
 import {choicesFor, fieldKeys, modeChoices, motionChoices, optionAliases, paintKeys, V1_DEFAULTS, BOPLET_API_PATH, V1_SIZE} from '../src/avatar/v1-options.ts';
 import {parseV1Query, type AvatarFormat} from '../src/avatar/v1-query.ts';
 import type {Frame, Mode, MotionName, PaintKey} from '../src/avatar/portrait-types.ts';

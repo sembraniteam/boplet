@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {randomEnglishName} from '../src/avatar/english-names.ts';
-import {seeded,randomisedPortrait} from '../src/avatar/front-state.ts';
-import {scene} from '../src/avatar/front-ink.ts';
+import {seeded,randomisedPortrait} from '../src/avatar/boplet-state.ts';
+import {scene} from '../src/avatar/boplet-render.ts';
 let previous='';
 for(let i=0;i<90;i++){
  const name=randomEnglishName(previous);

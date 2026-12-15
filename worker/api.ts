@@ -1,7 +1,7 @@
-import { fromSearch, svg } from '../src/avatar/front-state.ts';
+import { fromSearch, svg } from '../src/avatar/boplet-state.ts';
 import { motionChoices, optionAliases, optionToken, paintKeys, BOPLET_API_PATH, V1_SIZE } from '../src/avatar/v1-options.ts';
 import { parseV1Query } from '../src/avatar/v1-query.ts';
-import {lottie} from '../src/avatar/front-ink.ts';
+import {lottie} from '../src/avatar/boplet-render.ts';
 import {dotLottie} from '../src/avatar/dotlottie.ts';
 
 const formats = {
@@ -52,6 +52,6 @@ export function avatarApi(request: Request, url: URL): Response {
   }
   if (request.method === 'HEAD') return respond(request, null, 200, outputHeaders);
   if (format === 'svg') return respond(request, svg(state, animated, size, animated ? undefined : 0), 200, outputHeaders);
-  const data = lottie(state, 'Boplet');
-  return respond(request, format === 'lottie' ? JSON.stringify(data) : dotLottie(data, 'Boplet'), 200, outputHeaders);
+  const data = lottie(state);
+  return respond(request, format === 'lottie' ? JSON.stringify(data) : dotLottie(data), 200, outputHeaders);
 }

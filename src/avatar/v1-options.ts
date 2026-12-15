@@ -1,7 +1,7 @@
-export {normaliseHex} from './front-paints.ts';
+export {normaliseHex} from './boplet-paints.ts';
 import type {Frame, Mode, PaintKey} from './portrait-types.ts';
-import {colourFields} from './front-paints.ts';
-import {motionChoices} from './front-motion.ts';
+import {colourFields} from './boplet-paints.ts';
+import {motionChoices} from './boplet-motion.ts';
 export {colourFields, motionChoices};
 // Wire values and aliases are part of v1. Edit labels without renaming URLs.
 type Choice = {label: string; value: Frame | number; alias: string};

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import orbit from './built-worker.ts';
-import {fromSearch,shareQuery,svg} from '../src/avatar/front-state.ts';
+import worker from './built-worker.ts';
+import {fromSearch,shareQuery,svg} from '../src/avatar/boplet-state.ts';
 import {siteOrigin} from '../site.config.ts';
 const endpoint='/api/v1/boplet/';
-const fetch=(path: string,method='GET')=>orbit.fetch(new Request('https://example.test'+path,{method}));
+const fetch=(path: string,method='GET')=>worker.fetch(new Request('https://example.test'+path,{method}));
 test('preserves Home, Studio, styles and binary fonts',async()=>{
  for(const [path,token] of [['/','Faces with'],['/studio.html','Portrait Studio'],['/api.html','Try the API']] as const){
   const r=fetch(path);assert.equal(r.status,200);assert.match(r.headers.get('content-type')??'',/^text\/html/);assert((await r.text()).includes(token));
@@ -49,10 +49,10 @@ test('API demo offers all three frames and the endpoint renders them distinctly'
 });
 
 test('all web surfaces use Boplet and only the selected portrait-link button is removed',async()=>{
- for(const path of ['/','/studio.html','/api.html']){
+ for(const path of ['/','/studio.html','/api.html','/404']){
   const page=await fetch(path).text();
   assert.match(page,/<title>Boplet/);
-  assert.doesNotMatch(page,/Orbit Pals|Front Ink|\/api\/v1\/front-ink/);
+  assert.match(page, /<link rel="icon" href="\.?\/boplet-mark\.svg"/);
  }
  const studio=await fetch('/studio.html').text();
  assert.doesNotMatch(studio,/Copy portrait link|id="copy"/);
@@ -60,10 +60,10 @@ test('all web surfaces use Boplet and only the selected portrait-link button is 
  assert.match(studio,/id="shuffle"[^>]*>Random name<\/button>/);
 });
 
-test('the retired Front Ink namespace returns 404 without redirecting to Boplet',async()=>{
+test('an unrecognised API namespace returns JSON 404 without redirecting',async()=>{
  for(const suffix of ['', '/', '/options', '/svg?seed=Rory', '/lottie?seed=Rory','/dotlottie?seed=Rory']){
   for(const method of ['GET','HEAD','POST']){
-   const response=fetch('/api/v1/front-ink'+suffix,method);
+   const response=fetch('/api/v1/unknown-style'+suffix,method);
    assert.equal(response.status,404,suffix+' '+method);
    assert.equal(response.headers.has('location'),false);
    assert.match(response.headers.get('content-type')??'',/^application\/json/);
@@ -124,7 +124,7 @@ test('HTML and SVG enforce content security policies on GET and HEAD',()=>{
    assert.doesNotMatch(csp,/'unsafe-inline'|'unsafe-eval'/);
    assert.equal(response.headers.get('x-content-type-options'),'nosniff');
   }
-  for(const path of ['/orbit-mark.svg',endpoint+'svg?frame=circle&animation=true']){
+  for(const path of ['/boplet-mark.svg',endpoint+'svg?frame=circle&animation=true']){
    const response=fetch(path,method);
    assert.equal(response.status,200);
    assert.equal(response.headers.get('content-security-policy'),"default-src 'none'; base-uri 'none'; form-action 'none'");

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {presets,presetAt,seeded,fromSearch,studioFromSearch,shareQuery,svg,motionChoices,choicesFor,isField} from '../src/avatar/front-state.ts';
-import {scene,lottie} from '../src/avatar/front-ink.ts';
+import {presets,presetAt,seeded,fromSearch,studioFromSearch,shareQuery,svg,motionChoices,choicesFor,isField} from '../src/avatar/boplet-state.ts';
+import {scene,lottie} from '../src/avatar/boplet-render.ts';
 import {dotLottie} from '../src/avatar/dotlottie.ts';
 import {expectDefined as defined} from './expect-defined.ts';
 import type {InkLayer, PortraitSpec, PortraitState} from '../src/avatar/portrait-types.ts';
@@ -42,7 +42,7 @@ assert.deepEqual(
 assert.equal(fromSearch(new URLSearchParams('seed=Amal&headwear=0')).headwear,0);
 assert.equal(presetAt(2).headwear,0);
 const shots=ids.map(m=>svg({...presetAt(0),motion:m},false,320,31));assert.equal(new Set(shots).size,3);
-console.log('Front Ink: all three motion programs, 48 preset/mode/motion combinations, share links and animation formats verified.');
+console.log('Boplet: all three motion programs, 48 preset/mode/motion combinations, share links and animation formats verified.');
 const parts={hairHex:'#83472D',beardHex:'#47332A',skinHex:'#E7BEA0',browHex:'#64514D',shirtHex:'#396FE2'};
 for(const frame of frameShapes){
  const custom: PortraitState={...presetAt(2),...parts,frame,mode:'color'};
@@ -125,7 +125,7 @@ for(const mode of modes)for(const hair of [8,9,10,11])for(const [top,label] of [
  assert(!svg(o,true).includes('NaN'));
 }
 console.log('New hair and clothing retain correct layering, share links and exports in both modes.');
-// Live Front Ink avatars now always choose Round, independent of older links.
+// Live Boplet avatars now always choose Round, independent of older links.
 for(const seed of [...presets.map(p=>p.name),'Jordan Lee']){
  const saved=fromSearch(new URLSearchParams({seed,head:'3',mode:'color'}));
  assert.deepEqual(saved,fromSearch(new URLSearchParams({seed,mode:'color'})));

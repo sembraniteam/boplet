@@ -1,6 +1,6 @@
 import type {Frame, PortraitSpec, PortraitState} from './portrait-types.ts';
-import {validHex} from './front-paints.ts';
-import {defaults,presets,svg} from './front-ink.ts';
+import {validHex} from './boplet-paints.ts';
+import {defaults,presets,svg} from './boplet-render.ts';
 import {motionChoices,V1_DEFAULTS,fieldValues,retiredStudioHair,fieldKeys,paintKeys,isFrame,normaliseHex,resolveField,resolveMode,resolveMotion} from './v1-options.ts';
 import {parseBoolean} from './v1-query.ts';
 export * from './v1-options.ts';

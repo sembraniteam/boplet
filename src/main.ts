@@ -1,5 +1,5 @@
 import type {Mode, PortraitState} from './avatar/portrait-types.ts';
-import {isMode, presets, svg, seeded, presetAt, shareQuery, STUDIO_DEFAULT_FRAME, randomisedPortrait} from './avatar/front-state.ts';
+import {isMode, presets, svg, seeded, presetAt, shareQuery, STUDIO_DEFAULT_FRAME, randomisedPortrait} from './avatar/boplet-state.ts';
 import {randomEnglishName} from './avatar/english-names.ts';
 import {buildTiles} from './components/portrait-gallery.ts';
 import {requiredElement} from './dom.ts';

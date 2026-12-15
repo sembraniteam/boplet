@@ -1,5 +1,5 @@
 import type {Mode, PortraitState} from '../avatar/portrait-types.ts';
-import {presetAt, presets, svg} from '../avatar/front-state.ts';
+import {presetAt, presets, svg} from '../avatar/boplet-state.ts';
 
 export function buildTiles(el: HTMLElement,fn: (index: number) => void,{compact=false,mode='ink'}: {compact?:boolean;mode?:Mode}={}){
  const tiles: {art:HTMLSpanElement;portrait:PortraitState}[]=[];

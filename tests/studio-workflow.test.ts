@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {choicesFor, fieldKeys, fromSearch, presetAt, randomisedPortrait, studioFromSearch, seeded, shareQuery, STUDIO_DEFAULT_FRAME, svg} from '../src/avatar/front-state.ts';
-import {scene} from '../src/avatar/front-ink.ts';
+import {choicesFor, fieldKeys, fromSearch, presetAt, randomisedPortrait, studioFromSearch, seeded, shareQuery, STUDIO_DEFAULT_FRAME, svg} from '../src/avatar/boplet-state.ts';
+import {scene} from '../src/avatar/boplet-render.ts';
 import {captureExport, replacePortrait, studioChoicesFor} from '../src/studio/studio-workflow.ts';
 import {easeProgress,sampleTrack} from '../src/avatar/animation-timing.ts';
 import {expectDefined as defined} from './expect-defined.ts';

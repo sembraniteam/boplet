@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import worker from './built-worker.ts';
 const sdkArtifact = new URL('../dist/sdk/index.js',import.meta.url);
 const {catalog, createAvatar, createLottie, createDotLottie}: typeof import('../sdk/index.ts') = await import(sdkArtifact.href);
@@ -39,19 +39,12 @@ test('the API and packaged SDK accept each shared trait alias and canonical valu
   assert.throws(() => createAvatar({size:3100}), /Invalid avatar option: size/);
 });
 
-test('the private tarball has no runtime HTTP dependency and exports all three formats', async () => {
+test('the local SDK matches HTTP API rendering and exports all three formats', async () => {
   const settings = {seed:'Mira',mode:'color',frame:'circle',motion:'delight'} as const;
   const query = new URLSearchParams(settings);
   assert.equal(createAvatar({...settings,animation:true}), await fetchApi('svg?'+query+'&animation=true').text());
-  assert.deepEqual({...createLottie(settings),nm:'Boplet'}, await fetchApi('lottie?'+query).json());
-  assert.equal(new DataView(await createDotLottie(settings).arrayBuffer()).getUint32(0,true),0x04034b50);
-  const packed = worker.fetch(new Request(origin+'/downloads/boplet-avatars-1.2.4.tgz'));
-  assert.equal(packed.status,200);
-  assert.equal(packed.headers.get('content-type'),'application/gzip');
-  assert.equal(packed.headers.get('cache-control'),'private, no-store');
-  const data = new Uint8Array(await packed.arrayBuffer());
-  assert.deepEqual(Array.from(data.slice(0,2)),[31,139]);
-  assert.deepEqual(data, new Uint8Array(await readFile(new URL('../dist/client/downloads/boplet-avatars-1.2.4.tgz',import.meta.url))));
+  assert.deepEqual(createLottie(settings), await fetchApi('lottie?'+query).json());
+  assert.deepEqual(await createDotLottie(settings).arrayBuffer(), await fetchApi('dotlottie?'+query).arrayBuffer());
 });
 
 test('SDK inline IDs isolate frames and default SVG stays byte-compatible', async () => {
@@ -66,14 +59,11 @@ test('SDK inline IDs isolate frames and default SVG stays byte-compatible', asyn
  assert.equal(createAvatar({seed:'Jordan',frame:'circle'}),await fetchApi('svg?seed=Jordan&frame=circle').text());
 });
 
-test('historical SDK tarballs remain available without replacing the v1.1.0 bytes', async () => {
- for (const version of ['1.0.0','1.1.0','1.2.0','1.2.1']) {
-  const path='/downloads/boplet-avatars-'+version+'.tgz';
-  const response=worker.fetch(new Request(origin+path));
-  assert.equal(response.status,200,version);
-  const bytes=Buffer.from(await response.arrayBuffer());
-  const frozen=await readFile(new URL('../public'+path,import.meta.url));
-  assert.deepEqual(bytes,frozen);
-  if(version==='1.1.0')assert.equal(createHash('sha256').update(bytes).digest('hex'),'57b54bde0742a76b4dbcef3eb2227a93ccf53c39a4b2ecce0b1982abff8e0d14');
+test('the build does not ship SDK tarballs and old download URLs return 404', async () => {
+ const files = await readdir(new URL('../dist/',import.meta.url), {recursive:true});
+ assert.ok(!files.some(name=>name.endsWith('.tgz')));
+ for (const version of ['1.0.0','1.1.0','1.2.0','1.2.1','1.2.2','1.2.3','1.2.4']) {
+  const response=worker.fetch(new Request(origin+'/downloads/boplet-avatars-'+version+'.tgz'));
+  assert.equal(response.status,404,version);
  }
 });

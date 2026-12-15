@@ -1,9 +1,9 @@
-export function dotLottie(data: unknown,generator='Orbit Pals'){
+export function dotLottie(data: unknown){
  const enc=new TextEncoder(), chunks: Uint8Array<ArrayBuffer>[]=[], central: Uint8Array<ArrayBuffer>[]=[];
  let off=0, cd=0;
  const block=(n: number,f: (view: DataView) => void)=>{const b=new Uint8Array(n);f(new DataView(b.buffer));return b};
  const entries=[
-  ['manifest.json',JSON.stringify({version:'2',generator,animations:[{id:'avatar'}]})],
+  ['manifest.json',JSON.stringify({version:'2',generator:'Boplet',animations:[{id:'avatar'}]})],
   ['a/avatar.json',JSON.stringify(data)]
  ];
  for(const [name,s] of entries){

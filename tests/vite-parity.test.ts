@@ -78,7 +78,7 @@ test('the Vite dev server resolves the same page, avatar and missing routes as t
   const addr=server.httpServer?.address();
   assert(addr&&typeof addr!=='string');
   const local='http://127.0.0.1:'+addr.port;
-  for(const path of ['/','/studio','/studio.html','/api','/api.html','/studio/?seed=Miles','/missing','/assets/missing.js','/api/v1/boplet/svg?seed=Miles&frame=circle','/api/v1/boplet/dotlottie?seed=Miles','/api/v1/boplet/svg?size=1','/api/v1/front-ink/svg']){
+  for(const path of ['/','/studio','/studio.html','/api','/api.html','/studio/?seed=Miles','/missing','/assets/missing.js','/api/v1/boplet/svg?seed=Miles&frame=circle','/api/v1/boplet/dotlottie?seed=Miles','/api/v1/boplet/svg?size=1','/api/v1/unknown-style/svg']){
    const dev=await fetch(local+path,{redirect:'manual'});
    const built=worker.fetch(new Request(origin+path));
    assert.equal(dev.status,built.status,path);

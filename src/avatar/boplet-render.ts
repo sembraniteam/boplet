@@ -1,10 +1,10 @@
 import {pathToBezier as bez} from './lottie-path.ts';
 import {ANIMATION_FRAMES, ANIMATION_FPS, ANIMATION_SECONDS, easing, sampleTrack, svgSpline} from './animation-timing.ts';
-import {validHex,mix,contrast} from './front-paints.ts';
+import {validHex,mix,contrast} from './boplet-paints.ts';
 import type {Channel, InkLayer, InkPath, Motion, Point, PortraitSpec} from './portrait-types.ts';
-import {poses} from './front-motion.ts';
+import {poses} from './boplet-motion.ts';
 import {supportsHairAccessory} from './v1-options.ts';
-// Original front-facing Orbit Pals portrait study (256-unit grid).
+// Original front-facing Boplet portrait study (256-unit grid).
 // Keep facial and garment silhouettes separate so both export and animation
 // use the same paths; no source paths or cropped artwork are embedded.
 const defaults: PortraitSpec={hair:0,hairAccessory:0,headwear:0,eyes:0,brows:0,nose:0,mouth:0,wear:0,beard:0,moustache:0,top:0,earring:0,mode:'ink',palette:0,skinTone:-1,hairTone:-1,outfitTone:-1,bg:'#F5F1E8',frame:'square',motion:'curious'};
@@ -339,7 +339,7 @@ function svg(opt: Partial<PortraitSpec>,animate=true,size=512,frame?: number,cli
  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256" overflow="hidden" role="img" aria-label="Front-facing portrait">${art}</svg>`;
 }
 const prop=<T>(k: T)=>({a:0,k});
-function lottie(opt: Partial<PortraitSpec>,name='Orbit Pals — Front Ink'){
+function lottie(opt: Partial<PortraitSpec>){
  const nodes=scene(opt), ids=Object.fromEntries(nodes.map((q,i)=>[q.name,i+1]));
  const rgb=(c: string)=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).concat(1);
  const kf=(q: InkLayer,k: Channel)=>{
@@ -357,7 +357,7 @@ function lottie(opt: Partial<PortraitSpec>,name='Orbit Pals — Front Ink'){
   {ty:'tr',p:prop([0,0]),a:prop([0,0]),s:prop([100,100]),r:prop(0),o:prop(100),sk:prop(0),sa:prop(0)}]}))}:{}
  })).reverse();
  const clip=opt.frame && opt.frame!=='square'?framePaths[opt.frame]:undefined;
- const base={v:'5.13.0',fr:ANIMATION_FPS,ip:0,op:F,w:256,h:256,nm:name,ddd:0,assets:[],layers,markers:[]};
+ const base={v:'5.13.0',fr:ANIMATION_FPS,ip:0,op:F,w:256,h:256,nm:'Boplet',ddd:0,assets:[],layers,markers:[]};
  if(!clip)return base;
  return {...base,assets:[{id:'art',layers}],layers:[{ddd:0,ind:1,ty:0,nm:'Frame',refId:'art',sr:1,ks:{a:prop([0,0,0]),p:prop([0,0,0]),r:prop(0),s:prop([100,100,100]),o:prop(100)},ao:0,w:256,h:256,ip:0,op:F,st:0,bm:0,hasMask:true,masksProperties:[{inv:false,mode:'a',pt:prop(bez(clip)),o:prop(100),x:prop(0),nm:'Portrait frame'}]}]};
 }

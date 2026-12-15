@@ -1,6 +1,6 @@
 import type {PaintKey, PortraitState} from '../avatar/portrait-types.ts';
-import {portraitPaint} from '../avatar/front-ink.ts';
-import {colourFields} from '../avatar/front-paints.ts';
+import {portraitPaint} from '../avatar/boplet-render.ts';
+import {colourFields} from '../avatar/boplet-paints.ts';
 import {requiredElement} from '../dom.ts';
 import {bindHexField} from './studio-controls.ts';
 
