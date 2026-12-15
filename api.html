@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Create deterministic avatars with the Boplet HTTP API. Try live examples, choose a frame, and generate SVG, Lottie JSON or dotLottie.">
+<title>Boplet Avatar API | SVG, Lottie and dotLottie</title>
+<link rel="canonical" href="%BOPLET_SITE_ORIGIN%/api">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boplet">
+<meta property="og:title" content="Boplet Avatar API | SVG, Lottie and dotLottie">
+<meta property="og:description" content="Create deterministic avatars with the Boplet HTTP API. Try live examples, choose a frame, and generate SVG, Lottie JSON or dotLottie.">
+<meta property="og:url" content="%BOPLET_SITE_ORIGIN%/api">
+<meta property="og:image" content="%BOPLET_SITE_ORIGIN%/boplet-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Six illustrated Boplet avatars in Ink and Colour.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boplet Avatar API | SVG, Lottie and dotLottie">
+<meta name="twitter:description" content="Create deterministic avatars with the Boplet HTTP API. Try live examples, choose a frame, and generate SVG, Lottie JSON or dotLottie.">
+<meta name="twitter:image" content="%BOPLET_SITE_ORIGIN%/boplet-cover.png">
+<meta name="twitter:image:alt" content="Six illustrated Boplet avatars in Ink and Colour.">
+<link rel="icon" href="./orbit-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"></head>
+<body><header class="site-head"><div class="wrap"><a class="brand" href="./"><img src="./orbit-mark.svg" alt="" width="32" height="32">Boplet</a><nav class="site-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./studio.html">Studio</a><a aria-current="page" href="./api.html">API</a></nav></div></header>
+<main class="wrap api-page"><p class="meta">Boplet · API v1</p><h1>A portrait from a URL.</h1><p class="api-intro">Use the same avatar outside the editor. A name gives you a repeatable face, and a few URL options make it move or change its look.</p>
+<div class="api-grid grid min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,.83fr)]"><section class="api-panel"><h2>Try the API</h2><form id="api-form">
+<label for="api-seed">Name</label><input id="api-seed" maxlength="64" value="Rory">
+<label for="api-mode">Style</label><select id="api-mode"></select>
+<label for="api-motion">Movement</label><select id="api-motion"></select>
+<label for="api-frame">Frame</label><select id="api-frame"></select>
+</form><div class="api-code-box"><label for="api-url">SVG endpoint</label><input id="api-url" readonly aria-label="SVG endpoint"><button class="action strong" id="copy-api" type="button">Copy URL</button><p id="api-status" role="status"></p></div><p><a id="api-svg" href="/api/v1/boplet/svg?seed=Rory&amp;animation=true&amp;motion=delight">Open SVG</a> · <a id="api-lottie" href="/api/v1/boplet/lottie?seed=Rory&amp;motion=delight">Lottie JSON</a> · <a id="api-dot" href="/api/v1/boplet/dotlottie?seed=Rory&amp;motion=delight">dotLottie</a></p><p id="api-motion-note" role="status" hidden>Lottie formats require a movement. Still portraits export as SVG.</p></section><figure class="api-preview"><img src="/api/v1/boplet/svg?seed=Rory&amp;motion=delight&amp;animation=true" id="api-avatar" alt="Example Boplet avatar" width="256" height="256"><figcaption>Served as an image by the HTTP API.</figcaption></figure></div>
+<section class="api-reference"><div class="grid gap-2"><h2>Reference</h2><p>This deployment is private. The examples work for authorised visitors on this Site and are not public image URLs.</p></div><dl>
+<div><dt><code>GET /api/v1/boplet/svg</code></dt><dd>SVG, still by default. Add <code>animation=true</code> to loop, or <code>size=512</code> to set intrinsic dimensions (32–1024).</dd></div>
+<div><dt><code>GET /api/v1/boplet/lottie</code></dt><dd>Animated Lottie JSON. Use a Lottie player to display it.</dd></div>
+<div><dt><code>GET /api/v1/boplet/dotlottie</code></dt><dd>A downloadable animated <code>.lottie</code> file.</dd></div>
+<div><dt><a href="/api/v1/boplet/options"><code>GET /api/v1/boplet/options</code></a></dt><dd>Machine-readable list of accepted options and values.</dd></div>
+</dl><div><h3>Common options</h3><p><code>seed=Jordan</code>, <code>mode=color</code>, <code>motion=delight</code>, <code>hair=mohawk</code>, <code>hairAccessory=bow</code>, <code>beard=shave-shadow</code>, <code>frame=circle</code>, <code>bg=ABBAFF</code>, <code>transparent=true</code>. PNG remains available as a download in Studio.</p></div><div><h3>Use in HTML</h3><pre><code id="api-embed">&lt;img src="/api/v1/boplet/svg?seed=Rory&amp;amp;animation=true" alt="Rory avatar"&gt;</code></pre></div></section>
+</main><footer><div class="wrap"><span>Boplet · HTTP API</span><a href="./studio.html">Back to Studio</a></div></footer><script type="module" src="/src/api.ts"></script></body></html>

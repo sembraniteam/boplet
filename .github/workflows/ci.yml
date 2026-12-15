@@ -1,0 +1,25 @@
+name: Boplet checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --frozen-lockfile
+      - run: yarn playwright install --with-deps chromium webkit
+      - run: yarn test:coverage
+      - run: BOPLET_BROWSER=webkit yarn test:browser
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: boplet-coverage
+          path: coverage/report/
+          if-no-files-found: ignore

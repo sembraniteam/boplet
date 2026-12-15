@@ -1,0 +1,35 @@
+{
+  "name": "boplet",
+  "description": "A hand-drawn avatar maker with Ink and Colour modes, animated exports, and an HTTP API.",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "yarn typecheck && node scripts/build.ts",
+    "preview": "node scripts/preview.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tools.json",
+    "test": "yarn test:unit && yarn test:integration",
+    "test:unit": "node --test tests/english-names.test.ts tests/front-site.test.ts tests/studio-workflow.test.ts tests/sdk-source.test.ts tests/vector-edges.test.ts",
+    "test:integration": "yarn build && node --test tests/http-api.test.ts tests/vite-parity.test.ts tests/v1-contract.test.ts tests/sdk-install.test.ts tests/dotlottie-io.test.ts tests/preview-server.test.ts",
+    "test:browser": "playwright test",
+    "build:sdk:types": "tsc -p tsconfig.sdk.json",
+    "test:coverage": "node scripts/test-coverage.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "monocart-coverage-reports": "3.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@lottiefiles/dotlottie-io": "0.0.4"
+  },
+  "packageManager": "yarn@1.22.22"
+}
